@@ -8,7 +8,14 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import DOMAIN, WASTE_ICONS, WASTE_LABELS, WASTE_TYPES
+from .const import (
+    DOMAIN,
+    WASTE_ICONS,
+    WASTE_LABELS,
+    WASTE_TYPES,
+    device_identifiers,
+    entity_unique_id,
+)
 from .coordinator import ContarinaCoordinator
 
 
@@ -28,11 +35,11 @@ class ContarinaFilterSwitch(CoordinatorEntity[ContarinaCoordinator], SwitchEntit
         super().__init__(coordinator)
         self._key = key
         self._entry = entry
-        self._attr_unique_id = f"{entry.entry_id}_filter_{key}"
+        self._attr_unique_id = entity_unique_id(coordinator.zona, f"filter_{key}")
         self._attr_translation_key = f"filter_{key}"
         self._attr_icon = WASTE_ICONS.get(key)
         self._attr_device_info = {
-            "identifiers": {(DOMAIN, entry.entry_id)},
+            "identifiers": device_identifiers(coordinator.zona),
             "name": coordinator.zona_name,
             "manufacturer": "Contarina",
             "model": f"Zona {coordinator.zona}",

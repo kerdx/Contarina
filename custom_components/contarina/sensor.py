@@ -14,7 +14,14 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import DOMAIN, WASTE_ICONS, WASTE_LABELS, WASTE_TYPES
+from .const import (
+    DOMAIN,
+    WASTE_ICONS,
+    WASTE_LABELS,
+    WASTE_TYPES,
+    device_identifiers,
+    entity_unique_id,
+)
 from .coordinator import ContarinaCoordinator, WasteEvent
 from .label_text import label_when, when_attribute, weekday_name
 
@@ -44,7 +51,7 @@ class _Base(CoordinatorEntity[ContarinaCoordinator], SensorEntity):
         super().__init__(coordinator)
         self._entry = entry
         self._attr_device_info = {
-            "identifiers": {(DOMAIN, entry.entry_id)},
+            "identifiers": device_identifiers(coordinator.zona),
             "name": coordinator.zona_name,
             "manufacturer": "Contarina",
             "model": f"Zona {coordinator.zona}",
@@ -60,7 +67,7 @@ class ContarinaNextSensor(_Base):
 
     def __init__(self, coordinator: ContarinaCoordinator, entry: ConfigEntry) -> None:
         super().__init__(coordinator, entry)
-        self._attr_unique_id = f"{entry.entry_id}_next"
+        self._attr_unique_id = entity_unique_id(coordinator.zona, "next")
 
     @property
     def native_value(self) -> date | None:
@@ -112,7 +119,7 @@ class ContarinaWasteSensor(_Base):
     def __init__(self, coordinator: ContarinaCoordinator, entry: ConfigEntry, key: str) -> None:
         super().__init__(coordinator, entry)
         self._key = key
-        self._attr_unique_id = f"{entry.entry_id}_{key}"
+        self._attr_unique_id = entity_unique_id(coordinator.zona, key)
         self._attr_translation_key = f"next_{key}"
         self._attr_icon = WASTE_ICONS.get(key)
 
@@ -165,7 +172,7 @@ class ContarinaLabelSensor(_Base):
 
     def __init__(self, coordinator: ContarinaCoordinator, entry: ConfigEntry) -> None:
         super().__init__(coordinator, entry)
-        self._attr_unique_id = f"{entry.entry_id}_label"
+        self._attr_unique_id = entity_unique_id(coordinator.zona, "label")
 
     def _first(self) -> tuple[WasteEvent | None, int]:
         events = self.coordinator.events

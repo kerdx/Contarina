@@ -12,6 +12,17 @@ from .waste_types import (
 
 DOMAIN = "contarina"
 
+
+def entity_unique_id(zona: int, suffix: str) -> str:
+    """Restituisce un ID entità stabile per zona."""
+    return f"{zona}_{suffix}"
+
+
+def device_identifiers(zona: int) -> set[tuple[str, str]]:
+    """Restituisce gli identificativi del device per zona."""
+    return {(DOMAIN, str(zona))}
+
+
 WASTE_TYPES: list[str] = list(_WASTE_TYPES)
 
 API_URL_TEMPLATE = "https://contarina.it/api/?query=genera_ics_calendari&zona={zona}&time=0700"

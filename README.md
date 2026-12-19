@@ -1,4 +1,4 @@
-# Calendario Contarina v2.5.8
+# Calendario Contarina v2.6.0
 
 [![Validate](https://github.com/kerdx/Contarina/actions/workflows/validate.yml/badge.svg)](https://github.com/kerdx/Contarina/actions/workflows/validate.yml)
 [![HACS](https://img.shields.io/badge/HACS-integration-blue)](https://hacs.xyz)
