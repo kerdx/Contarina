@@ -8,7 +8,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import DOMAIN
+from .const import DOMAIN, device_identifiers, entity_unique_id
 from .coordinator import ContarinaCoordinator
 
 
@@ -25,9 +25,9 @@ class ContarinaRefreshButton(CoordinatorEntity[ContarinaCoordinator], ButtonEnti
 
     def __init__(self, coordinator: ContarinaCoordinator, entry: ConfigEntry) -> None:
         super().__init__(coordinator)
-        self._attr_unique_id = f"{entry.entry_id}_refresh"
+        self._attr_unique_id = entity_unique_id(coordinator.zona, "refresh")
         self._attr_device_info = {
-            "identifiers": {(DOMAIN, entry.entry_id)},
+            "identifiers": device_identifiers(coordinator.zona),
             "name": coordinator.zona_name,
             "manufacturer": "Contarina",
             "model": f"Zona {coordinator.zona}",

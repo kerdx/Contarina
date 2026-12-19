@@ -10,6 +10,7 @@ from homeassistant.helpers.event import async_track_time_change
 
 from .const import DOMAIN
 from .coordinator import ContarinaCoordinator
+from .registry import migrate_registry_ids
 from .static_paths import async_register_static
 
 PLATFORMS = ["calendar", "sensor", "binary_sensor", "button", "switch"]
@@ -23,6 +24,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     await async_register_static(hass, DOMAIN, STATIC_URL, Path(__file__).parent / "www")
     coordinator = ContarinaCoordinator(hass, entry)
     await coordinator.async_config_entry_first_refresh()
+    migrate_registry_ids(hass, entry, coordinator.zona)
 
     hass.data.setdefault(DOMAIN, {})
     hass.data[DOMAIN][entry.entry_id] = coordinator

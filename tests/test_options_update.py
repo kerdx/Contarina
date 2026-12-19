@@ -54,11 +54,14 @@ def integration_module(monkeypatch):
     const.DOMAIN = "contarina"
     coordinator = _module(f"{package_name}.coordinator")
     coordinator.ContarinaCoordinator = type("ContarinaCoordinator", (), {})
+    registry = _module(f"{package_name}.registry")
+    registry.migrate_registry_ids = lambda *_args: None
     static_paths = _module(f"{package_name}.static_paths")
     static_paths.async_register_static = lambda *_args, **_kwargs: None
     for name, module in (
         (f"{package_name}.const", const),
         (f"{package_name}.coordinator", coordinator),
+        (f"{package_name}.registry", registry),
         (f"{package_name}.static_paths", static_paths),
     ):
         monkeypatch.setitem(sys.modules, name, module)
